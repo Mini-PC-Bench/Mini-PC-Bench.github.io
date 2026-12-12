@@ -2,6 +2,47 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-12
+
+- Added benchmark results for eight additional mini PCs and corrected several measurements for existing devices.
+
+## 2026-11-26
+
+- Added Robtech's **Top 5 Mini PCs 2026 - End of Year Edition** to the Recommendations tab.
+
+## 2026-11-21
+
+- Corrected Cinebench R23 results for several devices.
+
+## 2026-11-20
+
+- Added benchmark results for four additional mini PCs and updated results for existing devices.
+
+## 2026-11-18
+
+- Added benchmark results for four additional mini PCs and updated performance metrics for existing devices.
+
+## 2026-11-15
+
+- Added Processor and LAN filters: filter by CPU brand and family, minimum Ethernet port speed, and devices with two or more ports, with shareable filter links.
+- Device details and comparison now show the processor model and per-port Ethernet speeds, and search also matches full CPU model names.
+
+## 2026-10-30
+
+- Added device photos for five more mini PCs in the details view.
+
+## 2026-10-29
+
+- Added benchmark results for four additional mini PCs.
+
+## 2026-10-24
+
+- Added benchmark results for the ACEMAGIC TANK M1A PRO+.
+
+## 2026-10-23
+
+- Updated Minisforum AI X1 device details.
+
 ## 2026-10-14
 
 - Added browser-saved favorites with star controls in the table, charts, and device details, plus a My Shortlist toggle that works with search and numeric filters independently of Compare.
