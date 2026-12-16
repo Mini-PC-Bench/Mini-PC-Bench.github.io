@@ -9858,7 +9858,7 @@
   {
     "id": "vzmore-ax9-max-hx-470",
     "name": "VZMORE AX9 MAX HX 470",
-    "photo": null,
+    "photo": "./images/devices/vzmore-ax9-max-hx-470.webp",
     "noise": {
       "idle": 29,
       "load_default": 41,
