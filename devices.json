@@ -9186,7 +9186,7 @@
   {
     "id": "kamrui-pinova-p2-r2544",
     "name": "Kamrui Pinova P2 R2544",
-    "photo": null,
+    "photo": "./images/devices/kamrui-pinova-p2-r2544.webp",
     "noise": {
       "idle": 29,
       "load_default": 36,
