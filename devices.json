@@ -9074,7 +9074,7 @@
   {
     "id": "gmktec-g5s-n5095",
     "name": "GMKtec G5S - N5095",
-    "photo": null,
+    "photo": "./images/devices/gmktec-g5s-n5095.webp",
     "noise": {
       "idle": 29,
       "load_default": 29,
