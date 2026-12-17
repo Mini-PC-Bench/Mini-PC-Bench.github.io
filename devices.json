@@ -9018,7 +9018,7 @@
   {
     "id": "acemagic-k1-r2544",
     "name": "ACEMAGIC K1 R2544",
-    "photo": null,
+    "photo": "./images/devices/acemagic-k1-r2544.webp",
     "noise": {
       "idle": 29,
       "load_default": 40,
