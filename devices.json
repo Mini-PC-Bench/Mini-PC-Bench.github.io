@@ -9466,7 +9466,7 @@
   {
     "id": "acemagic-f2a-x7-358h",
     "name": "ACEMAGIC F2A X7 358H",
-    "photo": null,
+    "photo": "./images/devices/acemagic-f2a-x7-358h.webp",
     "noise": {
       "idle": 29,
       "load_default": 42,
