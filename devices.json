@@ -9690,7 +9690,7 @@
   {
     "id": "gmktec-k15-ultra-5-125u",
     "name": "GMKtec K15 Ultra 5 125U",
-    "photo": null,
+    "photo": "./images/devices/gmktec-k15-ultra-5-125u.webp",
     "noise": {
       "idle": 32,
       "load_default": 36,
