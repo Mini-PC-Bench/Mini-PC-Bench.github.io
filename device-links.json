@@ -2165,7 +2165,31 @@
   "bosgame-p3-6900hx": [],
   "intel-nuc-11tnki5-i5-1135g7": [],
   "intel-nuc-11tnkv5-i5-1145g7": [],
-  "acemagic-f2a-x7-358h": [],
+  "acemagic-f2a-x7-358h": [
+    {
+      "label": "Review Video",
+      "url": "https://youtu.be/8RrUpRTRLPw",
+      "kind": "youtube"
+    },
+    {
+      "label": "Official Website (US)",
+      "url": "https://tidd.ly/4jCtWBm"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://acemagic.eu/products/f2a-mini-pc?_pos=1&_psq=f2a&_psid=f5fcdca35&_ss=e&ref=30&utm_source=affiliatly"
+    },
+    {
+      "label": "Amazon (All Regions)",
+      "url": "https://geni.us/9rz18",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/jRqG1v",
+      "kind": "affiliate"
+    }
+  ],
   "acemagic-retro-x5-ai-9-365": [],
   "bmax-b12-power-ultra-9-185h": [],
   "geekom-it13-ultra-7-356h": [],
