@@ -9130,7 +9130,7 @@
   {
     "id": "kamrui-p1-r3-4300u",
     "name": "Kamrui P1 R3 4300U",
-    "photo": null,
+    "photo": "./images/devices/kamrui-p1-r3-4300u.webp",
     "noise": {
       "idle": 29,
       "load_default": 29,
