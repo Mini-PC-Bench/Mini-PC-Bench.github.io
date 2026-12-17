@@ -147,7 +147,7 @@ function renderDetailLinks(device, linksLoaded) {
 
   return `<section class="detail-section">
     <h3>Links</h3>
-    <div class="detail-links-grid">${items}</div>
+    <div class="detail-links-grid">${items}</div>${device.links.some(link => link.kind === 'affiliate') ? '<p class="detail-disclosure">Some links are affiliate links: we may earn a commission if you buy through them, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases.</p>' : ''}
   </section>`;
 }
 

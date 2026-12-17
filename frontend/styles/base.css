@@ -190,6 +190,10 @@ header {
   text-align: center;
 }
 
+.site-disclosure {
+  margin-top: 0.35rem;
+}
+
 .site-footer a {
   font-weight: 500;
 }
