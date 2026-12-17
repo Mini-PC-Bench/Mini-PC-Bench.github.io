@@ -110,6 +110,9 @@ function renderDetailMetrics(group, device) {
   </section>`;
 }
 
+// link-chain icon for store links (drawn in the icon's colour)
+const CHAIN_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+
 function renderDetailLinks(device, linksLoaded) {
   if (!linksLoaded) {
     return `<section class="detail-section">
@@ -122,12 +125,14 @@ function renderDetailLinks(device, linksLoaded) {
     const kindIcon = link.logo
       ? `<img class="detail-link-logo" src="${escapeHtml(link.logo)}" alt="" loading="lazy">`
       : link.kind === 'affiliate'
-      ? '<span class="detail-link-icon" aria-hidden="true">$</span>'
+      ? `<span class="detail-link-icon" aria-hidden="true">${CHAIN_ICON}</span>`
       : link.kind === 'youtube'
         ? '<span class="detail-link-icon" aria-hidden="true">▶</span>'
         : '<span class="detail-link-icon" aria-hidden="true">↗</span>';
-    const meta = link.kind ? `<span class="detail-link-kind">${escapeHtml(link.kind)}</span>` : '';
-    return `<a class="detail-link-card" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+    // store links get no "affiliate" tag; other kinds (e.g. YouTube) keep theirs
+    const meta = link.kind && link.kind !== 'affiliate' ? `<span class="detail-link-kind">${escapeHtml(link.kind)}</span>` : '';
+    const rel = link.kind === 'affiliate' ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+    return `<a class="detail-link-card" href="${escapeHtml(link.url)}" target="_blank" rel="${rel}">
       <span class="detail-link-head">${kindIcon}<span class="detail-link-label">${escapeHtml(link.label)}</span></span>
       ${meta}
     </a>`;
