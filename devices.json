@@ -9522,7 +9522,7 @@
   {
     "id": "acemagic-retro-x5-ai-9-365",
     "name": "ACEMAGIC Retro X5 AI 9 365",
-    "photo": null,
+    "photo": "./images/devices/acemagic-retro-x5-ai-9-365.webp",
     "noise": {
       "idle": 29,
       "load_default": 43,
