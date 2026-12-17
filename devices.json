@@ -9802,7 +9802,7 @@
   {
     "id": "peladn-wo7-6600h",
     "name": "PELADN WO7 6600H",
-    "photo": null,
+    "photo": "./images/devices/peladn-wo7-6600h.webp",
     "noise": {
       "idle": 29,
       "load_default": 43,
