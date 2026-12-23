@@ -73,6 +73,12 @@ function deviceMatchesFilters(device, state) {
     }
   }
 
+  if (state.ram != null) {
+    if (device.ram_type == null) {
+      if (!state.includeUnknown) return false;
+    } else if (device.ram_type !== state.ram) return false;
+  }
+
   for (const def of FILTER_DEFS) {
     const limit = state.ranges[def.id];
     if (limit == null) continue;

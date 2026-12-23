@@ -12,7 +12,8 @@
       "ethernet_ports_mbps": {
         "type": ["array", "null"],
         "items": { "type": "integer", "enum": [1000, 2500, 5000, 10000] }
-      }
+      },
+      "ram_type": { "enum": ["soldered", "slot", null] }
     }
   }
 }

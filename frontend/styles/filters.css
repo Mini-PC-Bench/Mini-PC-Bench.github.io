@@ -281,7 +281,8 @@
   gap: 0.75rem;
 }
 
-#filter-lan-speed {
+#filter-lan-speed,
+#filter-ram {
   flex: 1;
   min-width: 0;
   padding: 0.3rem 0.4rem;

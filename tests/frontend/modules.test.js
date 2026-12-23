@@ -66,6 +66,14 @@ async function main() {
   assert.equal(deviceMatchesFilters({ name: 'Unknown', cpu_model: null, cpuFacet: null }, cpuState), false);
   assert.equal(deviceMatchesFilters({ name: 'Unknown', cpu_model: null, cpuFacet: null }, { ...cpuState, includeUnknown: true }), true);
   assert.equal(deviceMatchesFilters({ name: 'A', cpu_model: 'Intel Processor N100' }, { ...cpuState, cpu: [], q: 'n100' }), true);
+  const ramState = { q: '', ranges: {}, cpu: [], ram: 'slot', includeUnknown: false };
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'slot' }, ramState), true);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'soldered' }, ramState), false);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'soldered' }, { ...ramState, includeUnknown: true }), false);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: null }, ramState), false);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: null }, { ...ramState, includeUnknown: true }), true);
+  assert.equal(formatDetailMetricValue('ram_type', 'soldered'), 'Soldered (not upgradeable)');
+  assert.equal(formatDetailMetricValue('ram_type', null), null);
   const precomputed = { name: 'P', cpuFacet: createCpuFacet('AMD', 'Ryzen 7') };
   assert.deepEqual(precomputed.cpuFacet, { brand: 'AMD', family: 'Ryzen 7', brandId: 'amd', familyId: 'amd-ryzen-7' });
   assert.equal(deviceMatchesFilters(precomputed, cpuState), true);
