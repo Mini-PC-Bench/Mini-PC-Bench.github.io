@@ -144,13 +144,14 @@ test('sliders represent exact numeric limits and step from the current value', a
 test('max-watts filter also reduces the row count in the active chart tab', async ({ page }) => {
   await page.goto('/');
   await openFilters(page);
-  const { total } = await loadWattsFixture(page);
+  const { total, underThreshold } = await loadWattsFixture(page);
 
   await page.locator('.tab-btn[data-view="charts"]').click();
   const initialCount = await page.locator('#chart-box .chart-row').count();
 
   await page.locator('.tab-btn[data-view="table"]').click();
   await page.locator('#filter-watts-value').fill(String(WATTS_THRESHOLD));
+  await expect(page.locator('#count')).toHaveText(`Showing ${underThreshold} of ${total} devices`);
   await page.locator('.tab-btn[data-view="charts"]').click();
 
   const filteredCount = await page.locator('#chart-box .chart-row').count();
@@ -200,6 +201,8 @@ test('table and charts share visible, editable filters while comparison stays in
   await expect(page.locator('#count')).toHaveText(`${total} devices`);
 
   await page.locator('#search').fill('beelink');
+  // Results are redrawn on the next frame, so wait for the filtered count before reading the rows.
+  await expect(page.locator('#count')).toHaveText(/^Showing /);
   const filteredChartRows = await page.locator('#chart-box .chart-row').count();
   expect(filteredChartRows).toBeGreaterThan(0);
   expect(filteredChartRows).toBeLessThan(underThreshold);
@@ -340,17 +343,16 @@ test('filter params and a device deep link coexist', async ({ page }) => {
 test('include-unknown checkbox restores devices missing the filtered field', async ({ page }) => {
   await page.goto('/');
   await openFilters(page);
-  const { missingWatts } = await loadWattsFixture(page);
+  const { total, underThreshold, missingWatts } = await loadWattsFixture(page);
   test.skip(missingWatts === 0, 'dataset currently has no watts-less devices to restore');
 
   await page.locator('#filter-watts-value').fill(String(WATTS_THRESHOLD));
-
+  await expect(page.locator('#count')).toHaveText(`Showing ${underThreshold} of ${total} devices`);
   const withoutUnknown = await page.locator('#benchmark-table tbody .device-name-trigger').count();
 
   await page.locator('#filter-include-unknown').check();
 
-  const withUnknown = await page.locator('#benchmark-table tbody .device-name-trigger').count();
-  expect(withUnknown).toBe(withoutUnknown + missingWatts);
+  await expect(page.locator('#benchmark-table tbody .device-name-trigger')).toHaveCount(withoutUnknown + missingWatts);
 });
 
 test('filter coverage and the missing-data chip explain and control unknown values', async ({ page }) => {
