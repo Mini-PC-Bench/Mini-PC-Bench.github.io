@@ -9,7 +9,9 @@ module.exports = defineConfig({
   reporter: process.env.CI ? [['html', { open: 'never' }], ['line']] : 'list',
   use: {
     baseURL: process.env.BASE_URL || 'http://127.0.0.1:8080',
-    trace: 'retain-on-failure',
+    // No DOM snapshots: copying the full benchmark table at every step takes over 10 s, and past
+    // the test timeout on CI. Failures still keep the steps, screenshots and video.
+    trace: { mode: 'retain-on-failure', snapshots: false },
     screenshot: 'only-on-failure',
     video: 'retain-on-failure'
   },
