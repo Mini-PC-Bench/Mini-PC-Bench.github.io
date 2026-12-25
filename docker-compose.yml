@@ -12,6 +12,8 @@ services:
       dockerfile: Dockerfile.e2e
     environment:
       BASE_URL: http://web
+      # Turns on the CI settings in playwright.config.js: a failed test is retried twice
+      CI: "true"
     depends_on:
       - web
     volumes:
