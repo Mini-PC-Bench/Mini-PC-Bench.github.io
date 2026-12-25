@@ -2,7 +2,7 @@
   {
     "id": "acemagic-f9a-ai-max-395",
     "name": "ACEMAGIC F9A AI MAX+ 395",
-    "photo": null,
+    "photo": "./images/devices/acemagic-f9a-ai-max-395.webp",
     "noise": {
       "idle": 29,
       "load_default": 40,
