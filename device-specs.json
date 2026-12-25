@@ -1,4 +1,9 @@
 {
+  "acemagic-f2a-x7-358h": {
+    "cpu_model": "Intel Core Ultra X7 358H",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra X7"
+  },
   "acemagic-f5a-hx-370": {
     "cpu_model": "AMD Ryzen AI 9 HX 370",
     "ethernet_ports_mbps": [
@@ -17,6 +22,17 @@
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen AI 9"
   },
+  "acemagic-f9a-ai-max-395": {
+    "cpu_model": "AMD Ryzen AI Max+ 395",
+    "ram_type": "soldered",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen AI Max"
+  },
+  "acemagic-k1-r2544": {
+    "cpu_model": "AMD Ryzen Embedded R2544",
+    "cpu_brand": "AMD",
+    "cpu_family": "Other"
+  },
   "acemagic-kron-k5-core-5-320": {
     "cpu_model": "Intel Core 5 320",
     "ethernet_ports_mbps": [
@@ -24,6 +40,11 @@
     ],
     "cpu_brand": "Intel",
     "cpu_family": "Core 5"
+  },
+  "acemagic-retro-x5-ai-9-365": {
+    "cpu_model": "AMD Ryzen AI 9 365",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen AI 9"
   },
   "acemagic-s1-n95": {
     "cpu_model": "Intel Processor N95",
@@ -49,6 +70,7 @@
       2500,
       2500
     ],
+    "ram_type": "soldered",
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen AI Max"
   },
@@ -125,6 +147,7 @@
     "ethernet_ports_mbps": [
       2500
     ],
+    "ram_type": "soldered",
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra 9"
   },
@@ -144,6 +167,11 @@
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra 9"
   },
+  "asus-nuc-15-pro-ultra-5-225h": {
+    "cpu_model": "Intel Core Ultra 5 225H",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra 5"
+  },
   "asus-nuc-15-pro-ultra-9-285h": {
     "cpu_model": "Intel Core Ultra 9 285H",
     "ethernet_ports_mbps": [
@@ -160,6 +188,21 @@
     ],
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra X7"
+  },
+  "asus-pn51-e1-5700u": {
+    "cpu_model": "AMD Ryzen 7 5700U",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 7"
+  },
+  "asus-pn62-i5-10210u": {
+    "cpu_model": "Intel Core i5-10210U",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core i5"
+  },
+  "asus-pn62-i7-10510u": {
+    "cpu_model": "Intel Core i7-10510U",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core i7"
   },
   "asus-pn64-12500h": {
     "cpu_model": "Intel Core i5-12500H",
@@ -237,6 +280,11 @@
     ],
     "cpu_brand": "Intel",
     "cpu_family": "Core 3"
+  },
+  "beelink-eqr7-7735hs": {
+    "cpu_model": "AMD Ryzen 7 7735HS",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 7"
   },
   "beelink-gti14-ultra-7-155h": {
     "cpu_model": "Intel Core Ultra 7 155H",
@@ -337,6 +385,11 @@
     "cpu_brand": "Intel",
     "cpu_family": "Processor N"
   },
+  "bmax-b12-power-ultra-9-185h": {
+    "cpu_model": "Intel Core Ultra 9 185H",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra 9"
+  },
   "bosgame-e6-eco-core-3-304": {
     "cpu_model": "Intel Core 3 304",
     "ethernet_ports_mbps": [
@@ -354,6 +407,11 @@
     ],
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen 7"
+  },
+  "bosgame-p3-6900hx": {
+    "cpu_model": "AMD Ryzen 9 6900HX",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 9"
   },
   "bosgame-p3-plus-7840hs": {
     "cpu_model": "AMD Ryzen 7 7840HS",
@@ -544,6 +602,11 @@
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra 9"
   },
+  "geekom-it13-ultra-7-356h": {
+    "cpu_model": "Intel Core Ultra 7 356H",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra 7"
+  },
   "geekom-it15-ultra-9-285h": {
     "cpu_model": "Intel Core Ultra 9 285H",
     "ethernet_ports_mbps": [
@@ -608,6 +671,7 @@
     "ethernet_ports_mbps": [
       2500
     ],
+    "ram_type": "soldered",
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen AI Max"
   },
@@ -635,6 +699,11 @@
     ],
     "cpu_brand": "Intel",
     "cpu_family": "Processor N"
+  },
+  "gmktec-g5s-n5095": {
+    "cpu_model": "Intel Celeron N5095",
+    "cpu_brand": "Intel",
+    "cpu_family": "Other"
   },
   "gmktec-k10-i9-13900hk": {
     "cpu_model": "Intel Core i9-13900HK",
@@ -667,14 +736,21 @@
     "ethernet_ports_mbps": [
       5000
     ],
+    "ram_type": "soldered",
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra 7"
+  },
+  "gmktec-k15-ultra-5-125u": {
+    "cpu_model": "Intel Core Ultra 5 125U",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra 5"
   },
   "gmktec-k17-ultra-5-226v": {
     "cpu_model": "Intel Core Ultra 5 226V",
     "ethernet_ports_mbps": [
       2500
     ],
+    "ram_type": "soldered",
     "cpu_brand": "Intel",
     "cpu_family": "Core Ultra 5"
   },
@@ -704,6 +780,11 @@
     ],
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen 9"
+  },
+  "gmktec-m8-pro-6650h": {
+    "cpu_model": "AMD Ryzen 5 PRO 6650H",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 5"
   },
   "gmktec-nucbox-g5-n97": {
     "cpu_model": "Intel Processor N97",
@@ -745,6 +826,7 @@
       10000,
       2500
     ],
+    "ram_type": "soldered",
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen AI Max"
   },
@@ -755,6 +837,16 @@
     ],
     "cpu_brand": "Intel",
     "cpu_family": "Core i7"
+  },
+  "intel-nuc-11tnki5-i5-1135g7": {
+    "cpu_model": "Intel Core i5-1135G7",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core i5"
+  },
+  "intel-nuc-11tnkv5-i5-1145g7": {
+    "cpu_model": "Intel Core i5-1145G7",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core i5"
   },
   "intel-nuc-12-e-i7-12700h": {
     "cpu_model": "Intel Core i7-12700H",
@@ -780,6 +872,11 @@
     "cpu_brand": "Intel",
     "cpu_family": "Core i7"
   },
+  "intel-nuc-8-e-i7-8809g": {
+    "cpu_model": "Intel Core i7-8809G",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core i7"
+  },
   "kamrui-ak2-plus-n100": {
     "cpu_model": "Intel Processor N100",
     "ethernet_ports_mbps": [
@@ -795,6 +892,16 @@
     ],
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen 7"
+  },
+  "kamrui-p1-r3-4300u": {
+    "cpu_model": "AMD Ryzen 3 4300U",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 3"
+  },
+  "kamrui-pinova-p2-r2544": {
+    "cpu_model": "AMD Ryzen Embedded R2544",
+    "cpu_brand": "AMD",
+    "cpu_family": "Other"
   },
   "mele-overclock-4c-n95": {
     "cpu_model": "Intel Processor N95",
@@ -1264,6 +1371,11 @@
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen 5"
   },
+  "peladn-wo7-6600h": {
+    "cpu_model": "AMD Ryzen 5 6600H",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 5"
+  },
   "reatan-s8-i9-12900h": {
     "cpu_model": "Intel Core i9-12900H",
     "ethernet_ports_mbps": [
@@ -1296,6 +1408,21 @@
     ],
     "cpu_brand": "AMD",
     "cpu_family": "Ryzen 7"
+  },
+  "vzmore-ax9-max-hx-470": {
+    "cpu_model": "AMD Ryzen AI 9 HX 470",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen AI 9"
+  },
+  "vzmore-ix9-max-ultra-9-185h": {
+    "cpu_model": "Intel Core Ultra 9 185H",
+    "cpu_brand": "Intel",
+    "cpu_family": "Core Ultra 9"
+  },
+  "wo-we-h7-3200g": {
+    "cpu_model": "AMD Ryzen 3 3200G",
+    "cpu_brand": "AMD",
+    "cpu_family": "Ryzen 3"
   },
   "wo-we-h8-core-3-304": {
     "cpu_model": "Intel Core 3 304",
