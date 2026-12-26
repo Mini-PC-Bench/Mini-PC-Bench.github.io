@@ -73,8 +73,36 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/3Q2S2Jg"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/DWGNm5"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/PzEDdj"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/k4Eq20"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/GbJNdn"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/X4je9G"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/PzEDgM"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/6kLNMQ"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/vDka63"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -241,8 +269,13 @@
       "url": "https://peladn.us/products/peladn-ho5-amd-ryzen%E2%84%A2-ai-9-hx-370?sca_ref=10485797.dwwUyzbzO9"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://amzn.to/4bueALJ",
+      "label": "Amazon US",
+      "url": "https://geni.us/S1u8Y6",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/xJjaNR",
       "kind": "affiliate"
     }
   ],
@@ -478,8 +511,8 @@
       "url": "https://tidd.ly/4ngNzh3"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://amzn.to/3LpyWdO",
+      "label": "Amazon (All Regions)",
+      "url": "https://geni.us/usxWLCr",
       "kind": "affiliate"
     },
     {
@@ -576,6 +609,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/w6Wz8Dka4x4",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website (Global) - Use code RobRob for discount",
+      "url": "https://store.chuwi.com/products/larkbox-s"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -751,6 +788,11 @@
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/nU2PUg",
       "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/xJjaNR",
+      "kind": "affiliate"
     }
   ],
   "asus-rog-nuc-15-ultra-9-275hx": [
@@ -815,8 +857,13 @@
       "kind": "youtube"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/XkS3AP3",
+      "label": "Amazon (All Regions)",
+      "url": "https://geni.us/b1YoAf",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/9Vd21W",
       "kind": "affiliate"
     }
   ],
@@ -827,12 +874,45 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4u6EVWJ"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/oNDKZn"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/KBm63A"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/m4qKVq"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/9VD6a0"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/PzEQNX"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/k4EKGn"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/VO9kWa"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/zzGKke"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/G7AIzXj",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/MKzMEn",
       "kind": "affiliate"
     }
   ],
@@ -841,6 +921,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/vzi8sX4vzY0",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website (Global)",
+      "url": "https://shrsl.com/4op2z"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -983,6 +1067,10 @@
       "kind": "youtube"
     },
     {
+      "label": "Official Website (Global)",
+      "url": "https://shrsl.com/4mfuw"
+    },
+    {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/EDKe",
       "kind": "affiliate"
@@ -995,6 +1083,10 @@
       "kind": "youtube"
     },
     {
+      "label": "Official Website (Global)",
+      "url": "https://beelink.sjv.io/2aXnMa"
+    },
+    {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/clvJsG",
       "kind": "affiliate"
@@ -1005,6 +1097,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/RwRkn3X3lsQ",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website",
+      "url": "https://beelink.sjv.io/DyADna"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1105,6 +1201,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/Mv-UqxTJ4Zc",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website Worldwide",
+      "url": "https://shrsl.com/4hkpo"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1327,8 +1427,8 @@
       "url": "https://tidd.ly/4vGLBLY"
     },
     {
-      "label": "Official Website EU",
-      "url": "https://acemagic.eu/products/acemagic-f5a-470-minipc?ref=30&utm_source=affiliatly"
+      "label": "Official Website (EU)",
+      "url": "https://acemagic.eu/products/acemagic-f5a-amd-ryzen-ai9-hx-470-mini-pc?aff=30"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1376,6 +1476,10 @@
       "kind": "youtube"
     },
     {
+      "label": "Official Website",
+      "url": "https://shorturl.at/sxHbx"
+    },
+    {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/CmdaHA",
       "kind": "affiliate"
@@ -1386,6 +1490,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/67mA-mR0fVo",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon US",
+      "url": "https://geni.us/uAOR5GC",
+      "kind": "affiliate"
     }
   ],
   "infplane-hilbert-ai-max-395": [
@@ -1400,6 +1509,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/KVtOJe2u3Io",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon US",
+      "url": "https://geni.us/4DOlwB",
+      "kind": "affiliate"
     }
   ],
   "gmktec-evo-x2-ai-max-395": [
@@ -1425,12 +1539,45 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/48TL27l"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/rErmN5"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/xJag6d"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/jR096v"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/enXLZD"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/AgevMx"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/VO9M3a"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/gRBxkO"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/X4jM34"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/HbJaigF",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/yZAX6v",
       "kind": "affiliate"
     }
   ],
@@ -1441,8 +1588,8 @@
       "kind": "youtube"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/MKt5Fr",
+      "label": "Amazon USA",
+      "url": "https://geni.us/OxPo",
       "kind": "affiliate"
     }
   ],
@@ -1451,6 +1598,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/BmSMFqP-EDs",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website (Coupon ROBTECHTTT30)",
+      "url": "https://www.dreamquest.online/products/dreamquest-office-plus-n150-mini-pc?variant=49735341179180"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1501,8 +1652,16 @@
       "kind": "youtube"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/aCno",
+      "label": "Official Website (US)",
+      "url": "https://tidd.ly/4iqOviu"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://acemagic.eu/products/k5-mini-pc?ref=30&utm_source=affiliatly"
+    },
+    {
+      "label": "Amazon (All Regions)",
+      "url": "https://geni.us/0CpV2yy",
       "kind": "affiliate"
     },
     {
@@ -1560,8 +1719,36 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4hX2zBE"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/6kL6V3"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/xJaKOO"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/E016x9"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/OY0DaK"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/L0BL53"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/9VD69Y"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/5kEdqo"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/X4jaoy"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1591,6 +1778,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/Va0PSLds35s",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon USA",
+      "url": "https://geni.us/lMpbgmO",
+      "kind": "affiliate"
     }
   ],
   "beelink-sei-12-i5-1235u": [
@@ -1626,6 +1818,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/RqljyFKcWTM",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon USA",
+      "url": "https://geni.us/we36B1",
+      "kind": "affiliate"
     }
   ],
   "intel-nuc-12-pro-i7-1260p": [
@@ -1633,6 +1830,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/P6WlOmqS-WU",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon USA",
+      "url": "https://geni.us/1MKBL",
+      "kind": "affiliate"
     }
   ],
   "minisforum-um580-5800h": [
@@ -1640,6 +1842,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/cUWoxo3LUTQ",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon USA",
+      "url": "https://geni.us/v7cLA",
+      "kind": "affiliate"
     }
   ],
   "minisforum-um690-6900hx": [
@@ -1647,6 +1854,11 @@
       "label": "Review Video",
       "url": "https://youtu.be/gYAfBYkIcSA",
       "kind": "youtube"
+    },
+    {
+      "label": "Amazon USA",
+      "url": "https://geni.us/hzAQK",
+      "kind": "affiliate"
     }
   ],
   "minisforum-ms-01-i9-13900h": [
@@ -1677,8 +1889,36 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/45fpnVC"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/5kEdxb"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/k4EKN0"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/aNVo4N"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/JkX6W2"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/oNDKBo"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/n4xKBV"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/OY0DWZ"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/4a07q0"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1733,6 +1973,10 @@
       "label": "Review Video",
       "url": "https://youtu.be/_tgTuMbpoXw",
       "kind": "youtube"
+    },
+    {
+      "label": "Official Website (Global)",
+      "url": "https://aoostar.com/collections/maco-%E7%B3%BB%E5%88%97/products/aoostar-maco-h255?ref=lxanyweh"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -1840,12 +2084,33 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/3Kj7pds"
+      "label": "Official Website (US & Others Not Below)",
+      "url": "https://gmkteccom.pxf.io/PzEMNX"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://gmktecuk.pxf.io/QYLMgP"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://gmktecfr.sjv.io/9VD73W"
+    },
+    {
+      "label": "Official Website (ES)",
+      "url": "https://gmkteces.pxf.io/5kEv3j"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://gmktec.pxf.io/xJagDA"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/wfGNxc",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/jR09Av",
       "kind": "affiliate"
     }
   ],
@@ -1858,6 +2123,11 @@
     {
       "label": "Official Website",
       "url": "https://herk.store/products/herk-pulsar-5825u?variant=42797351633007"
+    },
+    {
+      "label": "Amazon (All Regions)",
+      "url": "https://geni.us/hFt0",
+      "kind": "affiliate"
     }
   ],
   "minisforum-ai-x1-255": [
@@ -1931,12 +2201,45 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4q4RcrK"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/1GBvzz"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/ZV5MEz"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/B5avkJ"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/2Rzv7A"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/NGWME1"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/GbJM12"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/YVPMKr"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/7XqvB5"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/DP8dJL",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/qW9aog",
       "kind": "affiliate"
     }
   ],
@@ -1947,12 +2250,45 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4q4RcrK"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/OY0Mvr"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/R0qMNR"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/NGWMvb"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/MKzMv2"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/7Xqv9d"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/L0BMyo"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/qW9aLN"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/9VD7jj"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/7AO6D",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/3kWvak",
       "kind": "affiliate"
     }
   ],
@@ -1999,8 +2335,8 @@
       "url": "https://shrsl.com/4u9f1"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/cJwFxB",
+      "label": "US Amazon",
+      "url": "https://geni.us/2kUco",
       "kind": "affiliate"
     }
   ],
@@ -2015,8 +2351,8 @@
       "url": "https://tidd.ly/4rWdjDd"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/ixJmO",
+      "label": "US Amazon",
+      "url": "https://geni.us/UkDhE",
       "kind": "affiliate"
     }
   ],
@@ -2043,12 +2379,33 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4rMLEEx"
+      "label": "Official Website (US & Others Not Below)",
+      "url": "https://gmkteccom.pxf.io/DWGvrj"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://gmktecuk.pxf.io/9VD7PW"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://gmktecfr.sjv.io/5kEvQj"
+    },
+    {
+      "label": "Official Website (ES)",
+      "url": "https://gmkteces.pxf.io/L0BMGj"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://gmktec.pxf.io/aNVMmW"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/DKqS6n",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/B5avQ1",
       "kind": "affiliate"
     }
   ],
@@ -2087,8 +2444,36 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4xtV7BU"
+      "label": "Official Website (US)",
+      "url": "https://enstore.pxf.io/aNVGgj"
+    },
+    {
+      "label": "Official Website (CA)",
+      "url": "https://castore.pxf.io/dygJYy"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://minisforumcn.pxf.io/yZA67B"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://eustore.sjv.io/qW96PO"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://frstore.sjv.io/rErN5B"
+    },
+    {
+      "label": "Official Website (AU)",
+      "url": "https://austore.sjv.io/xJa613"
+    },
+    {
+      "label": "Official Website (JP)",
+      "url": "https://jpstore.pxf.io/oND67e"
+    },
+    {
+      "label": "Official Website (KR)",
+      "url": "https://krstore.pxf.io/7Xq0ZV"
     },
     {
       "label": "Amazon Affiliate Link",
@@ -2114,6 +2499,11 @@
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/HVHQ4W",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/jRGYYa",
       "kind": "affiliate"
     }
   ],
@@ -2160,8 +2550,8 @@
       "url": "https://tidd.ly/4z5LOcA"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/jmvYG2O",
+      "label": "Amazon US 1TB Model",
+      "url": "https://geni.us/xFr3B",
       "kind": "affiliate"
     }
   ],
@@ -2176,8 +2566,8 @@
       "url": "https://tidd.ly/4humSFT"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/PKCts7",
+      "label": "Amazon US",
+      "url": "https://geni.us/Tsjx",
       "kind": "affiliate"
     }
   ],
@@ -2192,8 +2582,8 @@
       "url": "https://tidd.ly/4jyoi3y"
     },
     {
-      "label": "Amazon Affiliate Link",
-      "url": "https://geni.us/ydRg6i",
+      "label": "Amazon US (32GB + 1TB)",
+      "url": "https://geni.us/LkvG",
       "kind": "affiliate"
     }
   ],
@@ -2204,12 +2594,33 @@
       "kind": "youtube"
     },
     {
-      "label": "Official Website",
-      "url": "https://tidd.ly/4hV3WjK"
+      "label": "Official Website (US & Others Not Below)",
+      "url": "https://gmkteccom.pxf.io/QYLdr3"
+    },
+    {
+      "label": "Official Website (UK)",
+      "url": "https://gmktecuk.pxf.io/rErNKv"
+    },
+    {
+      "label": "Official Website (FR)",
+      "url": "https://gmktecfr.sjv.io/AgeMV7"
+    },
+    {
+      "label": "Official Website (ES)",
+      "url": "https://gmkteces.pxf.io/4a0n0o"
+    },
+    {
+      "label": "Official Website (EU)",
+      "url": "https://gmktec.pxf.io/WOrQeA"
     },
     {
       "label": "Amazon Affiliate Link",
       "url": "https://geni.us/7VdpM",
+      "kind": "affiliate"
+    },
+    {
+      "label": "Best Buy (US)",
+      "url": "https://bestbuycreators.7tiv.net/7X9Med",
       "kind": "affiliate"
     }
   ],
