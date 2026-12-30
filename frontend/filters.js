@@ -76,7 +76,7 @@ function deviceMatchesFilters(device, state) {
   if (state.ram != null) {
     if (device.ram_type == null) {
       if (!state.includeUnknown) return false;
-    } else if (device.ram_type !== state.ram) return false;
+    } else if (device.ram_type !== state.ram && device.ram_type !== 'both') return false;
   }
 
   for (const def of FILTER_DEFS) {

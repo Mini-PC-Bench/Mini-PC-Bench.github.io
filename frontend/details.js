@@ -88,6 +88,7 @@ function formatDetailMetricValue(metricId, value) {
   }
   const config = DETAIL_METRICS[metricId] ?? {};
   if (value == null) return null;
+  if (metricId === 'ram_type' && value === 'both') return 'Slots or soldered (depends on version)';
   if (metricId === 'ram_type') return value === 'soldered' ? 'Soldered (not upgradeable)' : 'Slots (upgradeable)';
   const formatted = typeof config.decimals === 'number' ? fmtD(value, config.decimals) : fmt(value);
   return `${formatted}${config.unit ?? ''}`;

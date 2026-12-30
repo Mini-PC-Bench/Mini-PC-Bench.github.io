@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-31
+
+- The RAM filter now supports mini PCs sold with either slots or soldered RAM depending on the version. They appear under both choices.
+
 ## 2026-12-23
 
 - Added a RAM filter: soldered or slots (upgradeable). It appears once RAM details have been added, and device details and comparison show them too.

@@ -11,6 +11,7 @@ const LINKS_URL = './device-links.json';
 const SPECS_URL = './device-specs.json';
 const LAN_SPEEDS = [1000, 2500, 5000, 10000];
 const RAM_TYPES = [['slot', 'Slots (upgradeable)'], ['soldered', 'Soldered']];
+const RAM_VALUES = [...RAM_TYPES.map(([id]) => id), 'both']; // both: slots or soldered depending on the version sold
 const RECOMMENDATIONS_URL = './recommendations.json';
 const DEVICE_QUERY_PARAM = 'device';
 const COMPARE_QUERY_PARAM = 'compare';
@@ -1559,7 +1560,7 @@ function specRecordProblem(record) {
   if (unexpected) return `unexpected field ${unexpected} (sync the data-only export)`;
   const ports = record.ethernet_ports_mbps;
   if (ports != null && (!Array.isArray(ports) || ports.some(speed => !LAN_SPEEDS.includes(speed)))) return 'invalid Ethernet ports';
-  if (record.ram_type != null && !RAM_TYPES.some(([id]) => id === record.ram_type)) return 'invalid RAM type';
+  if (record.ram_type != null && !RAM_VALUES.includes(record.ram_type)) return 'invalid RAM type';
   for (const field of ['cpu_model', 'cpu_brand', 'cpu_family']) {
     if (record[field] != null && (typeof record[field] !== 'string' || !record[field].trim())) return `invalid ${field}`;
   }

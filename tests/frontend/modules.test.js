@@ -72,6 +72,9 @@ async function main() {
   assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'soldered' }, { ...ramState, includeUnknown: true }), false);
   assert.equal(deviceMatchesFilters({ name: 'S', ram_type: null }, ramState), false);
   assert.equal(deviceMatchesFilters({ name: 'S', ram_type: null }, { ...ramState, includeUnknown: true }), true);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'both' }, ramState), true);
+  assert.equal(deviceMatchesFilters({ name: 'S', ram_type: 'both' }, { ...ramState, ram: 'soldered' }), true);
+  assert.equal(formatDetailMetricValue('ram_type', 'both'), 'Slots or soldered (depends on version)');
   assert.equal(formatDetailMetricValue('ram_type', 'soldered'), 'Soldered (not upgradeable)');
   assert.equal(formatDetailMetricValue('ram_type', null), null);
   const precomputed = { name: 'P', cpuFacet: createCpuFacet('AMD', 'Ryzen 7') };

@@ -42,6 +42,21 @@ test('unknown RAM follows the missing-data choice', async ({ page }) => {
   await expect(rows(page)).toHaveCount(devices.length);
 });
 
+test('a mini sold with either type appears under both choices', async ({ page }) => {
+  const devices = await (await page.request.get('/devices.json')).json();
+  const ids = devices.slice(0, 3).map(device => device.id);
+  const types = ['slot', 'soldered', 'both'];
+  await page.route('**/device-specs.json', route => route.fulfill({ json: Object.fromEntries(ids.map((id, i) => [id, { ram_type: types[i] }])) }));
+  await page.goto('/?ram=slot');
+  await expect(rows(page)).toHaveCount(2);
+  expect(await shownIds(page)).toEqual([ids[0], ids[2]].sort());
+  await page.goto(`/?ram=soldered&device=${ids[2]}`);
+  await expect(page.locator('#device-detail-overlay')).toContainText('Slots or soldered (depends on version)');
+  await page.locator('#device-detail-close').click();
+  await expect(rows(page)).toHaveCount(2);
+  expect(await shownIds(page)).toEqual([ids[1], ids[2]].sort());
+});
+
 test('details and comparison show the RAM type', async ({ page }) => {
   const { ids } = await ramFixture(page);
   await page.goto(`/?device=${ids[1]}&compare=${[ids[0], ids[1], ids[3]].join(',')}`);
