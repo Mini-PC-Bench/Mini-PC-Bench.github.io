@@ -29,6 +29,7 @@ let DEVICES = [];
 let CPU_CHOICES = [];
 let HAS_LAN_DATA = false;
 let HAS_RAM_DATA = false;
+let RELEASE_YEARS = []; // newest first; empty hides the filter
 let MAX_H = {};
 let MIN_L = {};
 let FILTER_BOUNDS = {};
@@ -39,6 +40,7 @@ let filterState = {
   lanSpeed: null,
   lanPorts: null,
   ram: null,
+  yearMin: null,
   cpu: [],
   q: '',
   ranges: {},
@@ -185,6 +187,7 @@ function readFiltersFromUrl() {
     lanSpeed: HAS_LAN_DATA && LAN_SPEEDS.includes(Number(params.get('lan_min'))) ? Number(params.get('lan_min')) : null,
     lanPorts: HAS_LAN_DATA && params.get('lan_ports_min') === '2' ? 2 : null,
     ram: HAS_RAM_DATA && RAM_TYPES.some(([id]) => id === params.get('ram')) ? params.get('ram') : null,
+    yearMin: RELEASE_YEARS.includes(Number(params.get('year_min'))) ? Number(params.get('year_min')) : null,
     ranges,
     includeUnknown: params.get(INCLUDE_UNKNOWN_PARAM) === '1'
   };
@@ -202,6 +205,7 @@ function writeFilterStateToUrl({ replace = true } = {}) {
   updates.lan_min = filterState.lanSpeed;
   updates.lan_ports_min = filterState.lanPorts;
   updates.ram = filterState.ram;
+  updates.year_min = filterState.yearMin;
   updates.cpu = filterState.cpu.length ? filterState.cpu.join(',') : null;
   writeUrlState(updates, { replace });
 }
@@ -219,6 +223,7 @@ function applyFiltersFromUrl() {
   filterState.lanSpeed = parsed.lanSpeed;
   filterState.lanPorts = parsed.lanPorts;
   filterState.ram = parsed.ram;
+  filterState.yearMin = parsed.yearMin;
   filterState.cpu = parsed.cpu;
   filterState.ranges = parsed.ranges;
   filterState.includeUnknown = parsed.includeUnknown;
@@ -442,8 +447,8 @@ function isMetricLowerBetter(metricId) {
 
 function compareMetricRow(metricId, devices) {
   const values = devices.map(device => device[metricId] ?? null);
-  if (metricId === 'ram_type' && !values.some(value => value != null)) return null;
-  if (metricId === 'cpu_model' || metricId === 'ethernet_ports_mbps' || metricId === 'ram_type') {
+  if ((metricId === 'ram_type' || metricId === 'release_year') && !values.some(value => value != null)) return null;
+  if (metricId === 'cpu_model' || metricId === 'ethernet_ports_mbps' || metricId === 'ram_type' || metricId === 'release_year') {
     if (values.every(value => value === undefined)) return null;
     const labels = values.map(value => formatDetailMetricValue(metricId, value) ?? 'Unknown');
     return { metricId, values, labels, bestLabel: null, identical: labels.every(label => label === labels[0]) };
@@ -882,7 +887,7 @@ function getFiltered() {
 }
 
 function isAnyFilterActive() {
-  return filterState.q.trim().length > 0 || Object.keys(filterState.ranges).length > 0 || filterState.lanSpeed != null || filterState.lanPorts != null || filterState.ram != null || filterState.cpu.length > 0;
+  return filterState.q.trim().length > 0 || Object.keys(filterState.ranges).length > 0 || filterState.lanSpeed != null || filterState.lanPorts != null || filterState.ram != null || filterState.yearMin != null || filterState.cpu.length > 0;
 }
 
 function formatDeviceCountLabel(shownCount) {
@@ -983,9 +988,11 @@ function clearAllFilters() {
   filterState.lanSpeed = null;
   filterState.lanPorts = null;
   filterState.ram = null;
+  filterState.yearMin = null;
   filterState.cpu = [];
   syncLanControls();
   syncRamControl();
+  syncYearControl();
   syncCpuControls();
   filterState.includeUnknown = false;
   FILTER_DEFS.forEach(def => syncFilterControlValue(def.id));
@@ -1003,7 +1010,7 @@ function updateFilterClearVisibility() {
 
 function renderFilterChips() {
   const active = FILTER_DEFS.filter(def => filterState.ranges[def.id] != null);
-  const lan = [['lanSpeed', filterState.lanSpeed == null ? null : `LAN: ≥ ${filterState.lanSpeed / 1000}G per port`], ['lanPorts', filterState.lanPorts == null ? null : 'LAN: 2+ ports'], ['ram', filterState.ram == null ? null : `RAM: ${RAM_TYPES.find(([id]) => id === filterState.ram)[1]}`]].filter(([, label]) => label);
+  const lan = [['lanSpeed', filterState.lanSpeed == null ? null : `LAN: ≥ ${filterState.lanSpeed / 1000}G per port`], ['lanPorts', filterState.lanPorts == null ? null : 'LAN: 2+ ports'], ['ram', filterState.ram == null ? null : `RAM: ${RAM_TYPES.find(([id]) => id === filterState.ram)[1]}`], ['yearMin', filterState.yearMin == null ? null : `Released: ${filterState.yearMin} or newer`]].filter(([, label]) => label);
   const cpuChoices = CPU_CHOICES;
   const cpu = filterState.cpu.map(id => {
     const brand = cpuChoices.find(choice => choice.id === id || choice.families.some(family => family.id === id));
@@ -1048,6 +1055,12 @@ function renderFilterChips() {
       if (btn.dataset.filter === 'ram') {
         filterState.ram = null;
         syncRamControl();
+        onFilterStateChanged();
+        return;
+      }
+      if (btn.dataset.filter === 'yearMin') {
+        filterState.yearMin = null;
+        syncYearControl();
         onFilterStateChanged();
         return;
       }
@@ -1136,6 +1149,19 @@ function renderFilterPanel() {
         </div>
       </div>
     </details>` : ''}
+    ${RELEASE_YEARS.length ? `
+    <details class="filter-section" data-filter-group="year" ${openGroups.has('year') || filterState.yearMin != null ? 'open' : ''}>
+      <summary>Release year</summary>
+      <div class="filter-section-body">
+        <div class="filter-row">
+          <label class="filter-label" for="filter-year">Released in</label>
+          <p class="filter-coverage">${filterCoverageText(DEVICES.filter(device => device.release_year != null).length)}</p>
+          <div class="lan-controls">
+            <select id="filter-year"><option value="">Any year</option>${RELEASE_YEARS.map(year => `<option value="${year}" ${filterState.yearMin === year ? 'selected' : ''}>${year} or newer</option>`).join('')}</select>
+          </div>
+        </div>
+      </div>
+    </details>` : ''}
     ${FILTER_GROUPS.map(group => `
       <details class="filter-section" data-filter-group="${group.id}" ${firstRender || openGroups.has(group.id) || FILTER_DEFS.some(def => def.group === group.id && filterState.ranges[def.id] != null) ? 'open' : ''}>
         <summary>${escapeHtml(group.label)}</summary>
@@ -1213,6 +1239,11 @@ function renderFilterPanel() {
     onFilterStateChanged();
   });
 
+  document.getElementById('filter-year')?.addEventListener('change', event => {
+    filterState.yearMin = event.target.value ? Number(event.target.value) : null;
+    onFilterStateChanged();
+  });
+
   filterPanelEl.querySelectorAll('input[data-cpu]').forEach(input => input.addEventListener('change', event => {
     const { cpu: id, brand } = event.target.dataset;
     if (brand && filterState.cpu.includes(brand)) return;
@@ -1242,6 +1273,11 @@ function syncLanControls() {
 function syncRamControl() {
   const ram = document.getElementById('filter-ram');
   if (ram) ram.value = filterState.ram ?? '';
+}
+
+function syncYearControl() {
+  const year = document.getElementById('filter-year');
+  if (year) year.value = filterState.yearMin ?? '';
 }
 
 function syncCpuControls() {
@@ -1551,7 +1587,7 @@ async function loadData() {
   }
 }
 
-const SPEC_FIELDS = ['cpu_model', 'cpu_brand', 'cpu_family', 'ethernet_ports_mbps', 'ram_type'];
+const SPEC_FIELDS = ['cpu_model', 'cpu_brand', 'cpu_family', 'ethernet_ports_mbps', 'ram_type', 'release_year'];
 
 // Returns why a specification record cannot be used, or null when it is valid.
 function specRecordProblem(record) {
@@ -1561,6 +1597,7 @@ function specRecordProblem(record) {
   const ports = record.ethernet_ports_mbps;
   if (ports != null && (!Array.isArray(ports) || ports.some(speed => !LAN_SPEEDS.includes(speed)))) return 'invalid Ethernet ports';
   if (record.ram_type != null && !RAM_VALUES.includes(record.ram_type)) return 'invalid RAM type';
+  if (record.release_year != null && (!Number.isInteger(record.release_year) || record.release_year < 2010 || record.release_year > 2100)) return 'invalid release year';
   for (const field of ['cpu_model', 'cpu_brand', 'cpu_family']) {
     if (record[field] != null && (typeof record[field] !== 'string' || !record[field].trim())) return `invalid ${field}`;
   }
@@ -1575,6 +1612,7 @@ function specRecordProblem(record) {
 function applyDeviceSpecs(data) {
   HAS_LAN_DATA = false;
   HAS_RAM_DATA = false;
+  RELEASE_YEARS = [];
   CPU_CHOICES = [];
   if (!data || typeof data !== 'object' || Array.isArray(data)) return 'expected an object keyed by device ID';
   const byId = new Map(DEVICES.map(device => [device.id, device]));
@@ -1595,6 +1633,7 @@ function applyDeviceSpecs(data) {
   }
   HAS_LAN_DATA = DEVICES.some(device => device.ethernet_ports_mbps != null);
   HAS_RAM_DATA = DEVICES.some(device => device.ram_type != null);
+  RELEASE_YEARS = [...new Set(DEVICES.map(device => device.release_year).filter(year => year != null))].sort((a, b) => b - a);
   CPU_CHOICES = cpuFacetChoices(DEVICES);
   return null;
 }
@@ -1604,7 +1643,7 @@ function showSpecsWarning(message) {
   if (!warning) return;
   warning.hidden = !message;
   warning.textContent = message
-    ? `Could not load device-specs.json (${message}). Processor, LAN and RAM details and filters are unavailable; benchmark data is unaffected.`
+    ? `Could not load device-specs.json (${message}). Processor, LAN, RAM and release year details and filters are unavailable; benchmark data is unaffected.`
     : '';
 }
 

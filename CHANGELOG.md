@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## 2027-01-02
+
+- Added release years. Device details and comparison show the year each mini PC first went on sale, and a new filter shows that year or newer.
+
 ## 2026-12-31
 
 - The RAM filter now supports mini PCs sold with either slots or soldered RAM depending on the version. They appear under both choices.

@@ -13,7 +13,8 @@
         "type": ["array", "null"],
         "items": { "type": "integer", "enum": [1000, 2500, 5000, 10000] }
       },
-      "ram_type": { "enum": ["soldered", "slot", "both", null] }
+      "ram_type": { "enum": ["soldered", "slot", "both", null] },
+      "release_year": { "type": ["integer", "null"], "minimum": 2010, "maximum": 2100 }
     }
   }
 }

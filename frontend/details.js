@@ -1,7 +1,7 @@
 import { fmt, fmtD, escapeHtml } from './format.js';
 
 const DETAIL_METRIC_GROUPS = [
-  { title: 'Specifications', items: ['cpu_model', 'ethernet_ports_mbps', 'ram_type'] },
+  { title: 'Specifications', items: ['cpu_model', 'ethernet_ports_mbps', 'ram_type', 'release_year'] },
   {
     title: 'Links',
     type: 'links'
@@ -28,6 +28,7 @@ const DETAIL_METRICS = {
   cpu_model: { label: 'Processor model' },
   ethernet_ports_mbps: { label: 'Ethernet ports' },
   ram_type: { label: 'RAM' },
+  release_year: { label: 'Released' },
   composite: { label: 'Composite score', decimals: 1 },
   efficiency: { label: 'Efficiency', decimals: 1 },
   composite_perf: { label: 'Performance composite score', decimals: 1 },
@@ -90,6 +91,7 @@ function formatDetailMetricValue(metricId, value) {
   if (value == null) return null;
   if (metricId === 'ram_type' && value === 'both') return 'Slots or soldered (depends on version)';
   if (metricId === 'ram_type') return value === 'soldered' ? 'Soldered (not upgradeable)' : 'Slots (upgradeable)';
+  if (metricId === 'release_year') return String(value);
   const formatted = typeof config.decimals === 'number' ? fmtD(value, config.decimals) : fmt(value);
   return `${formatted}${config.unit ?? ''}`;
 }

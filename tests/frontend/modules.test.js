@@ -77,6 +77,14 @@ async function main() {
   assert.equal(formatDetailMetricValue('ram_type', 'both'), 'Slots or soldered (depends on version)');
   assert.equal(formatDetailMetricValue('ram_type', 'soldered'), 'Soldered (not upgradeable)');
   assert.equal(formatDetailMetricValue('ram_type', null), null);
+  const yearState = { q: '', ranges: {}, cpu: [], yearMin: 2025, includeUnknown: false };
+  assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2026 }, yearState), true);
+  assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2025 }, yearState), true);
+  assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2024 }, { ...yearState, includeUnknown: true }), false);
+  assert.equal(deviceMatchesFilters({ name: 'Y', release_year: null }, yearState), false);
+  assert.equal(deviceMatchesFilters({ name: 'Y', release_year: null }, { ...yearState, includeUnknown: true }), true);
+  assert.equal(formatDetailMetricValue('release_year', 2025), '2025');
+  assert.equal(formatDetailMetricValue('release_year', null), null);
   const precomputed = { name: 'P', cpuFacet: createCpuFacet('AMD', 'Ryzen 7') };
   assert.deepEqual(precomputed.cpuFacet, { brand: 'AMD', family: 'Ryzen 7', brandId: 'amd', familyId: 'amd-ryzen-7' });
   assert.equal(deviceMatchesFilters(precomputed, cpuState), true);
