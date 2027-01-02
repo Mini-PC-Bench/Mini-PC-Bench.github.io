@@ -2,7 +2,7 @@
   {
     "id": "kamrui-e3b-7735hs",
     "name": "Kamrui E3B 7735HS",
-    "photo": null,
+    "photo": "./images/devices/kamrui-e3b-7735hs.webp",
     "noise": {
       "idle": 29,
       "load_default": 38,
