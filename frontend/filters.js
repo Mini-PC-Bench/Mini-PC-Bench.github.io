@@ -79,10 +79,10 @@ function deviceMatchesFilters(device, state) {
     } else if (device.ram_type !== state.ram && device.ram_type !== 'both') return false;
   }
 
-  if (state.yearMin != null) {
+  if (state.years?.length) {
     if (device.release_year == null) {
       if (!state.includeUnknown) return false;
-    } else if (device.release_year < state.yearMin) return false;
+    } else if (!state.years.includes(device.release_year)) return false;
   }
 
   for (const def of FILTER_DEFS) {

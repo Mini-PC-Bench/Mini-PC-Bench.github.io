@@ -77,7 +77,7 @@ async function main() {
   assert.equal(formatDetailMetricValue('ram_type', 'both'), 'Slots or soldered (depends on version)');
   assert.equal(formatDetailMetricValue('ram_type', 'soldered'), 'Soldered (not upgradeable)');
   assert.equal(formatDetailMetricValue('ram_type', null), null);
-  const yearState = { q: '', ranges: {}, cpu: [], yearMin: 2025, includeUnknown: false };
+  const yearState = { q: '', ranges: {}, cpu: [], years: [2026, 2025], includeUnknown: false };
   assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2026 }, yearState), true);
   assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2025 }, yearState), true);
   assert.equal(deviceMatchesFilters({ name: 'Y', release_year: 2024 }, { ...yearState, includeUnknown: true }), false);

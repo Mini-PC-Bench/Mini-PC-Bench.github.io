@@ -11,33 +11,37 @@ async function yearFixture(page) {
   return { devices, ids };
 }
 
-test('release year filter keeps that year or newer, shows a chip, and persists in shared URLs', async ({ page }) => {
+test('release year filter matches any ticked year, shows chips, and persists in shared URLs', async ({ page }) => {
   const { devices, ids } = await yearFixture(page);
   await page.goto('/');
   await page.locator('#filter-toggle').click();
   await page.locator('.filter-section[data-filter-group="year"] summary').click();
-  await expect(page.locator('#filter-year option')).toHaveText(['Any year', '2026 or newer', '2025 or newer', '2024 or newer']);
-  await page.locator('#filter-year').selectOption('2025');
+  await expect(page.locator('.filter-section[data-filter-group="year"] .filter-checkbox-label')).toHaveText(['2026 (1)', '2025 (1)', '2024 (1)']);
+  await page.locator('input[data-year="2024"]').check();
+  await expect(rows(page)).toHaveCount(1);
+  await page.locator('input[data-year="2026"]').check();
   await expect(rows(page)).toHaveCount(2);
-  expect(await shownIds(page)).toEqual([ids[0], ids[2]].sort());
-  await expect.poll(() => new URL(page.url()).searchParams.get('year_min')).toBe('2025');
+  expect(await shownIds(page)).toEqual([ids[0], ids[1]].sort());
+  await expect.poll(() => new URL(page.url()).searchParams.get('year')).toBe('2026,2024');
   await page.reload();
   await expect(rows(page)).toHaveCount(2);
-  await expect(page.locator('#filter-year')).toHaveValue('2025');
-  await expect(page.locator('#filter-chips, .filter-chip').filter({ hasText: 'Released: 2025 or newer' }).first()).toBeVisible();
-  await page.locator('.filter-chip-remove[data-filter="yearMin"]').click();
+  await expect(page.locator('input[data-year]:checked')).toHaveCount(2);
+  await expect(page.locator('.filter-chip').filter({ hasText: 'Released: 2026' })).toBeVisible();
+  await page.locator('.filter-chip-remove[data-year="2026"]').click();
+  await expect.poll(() => shownIds(page)).toEqual([ids[1]]);
+  await page.locator('.filter-chip-remove[data-year="2024"]').click();
   await expect(rows(page)).toHaveCount(devices.length);
-  await expect(page.locator('#filter-year')).toHaveValue('');
-  await expect.poll(() => new URL(page.url()).searchParams.has('year_min')).toBe(false);
+  await expect(page.locator('input[data-year]:checked')).toHaveCount(0);
+  await expect.poll(() => new URL(page.url()).searchParams.has('year')).toBe(false);
 });
 
 test('unknown release years follow the missing-data choice', async ({ page }) => {
   const { devices } = await yearFixture(page);
-  await page.goto('/?year_min=2025&unknown=1');
+  await page.goto('/?year=2026,2025&unknown=1');
   await expect(rows(page)).toHaveCount(devices.length - 1);
   await page.locator('#filter-toggle').click();
   await page.locator('#filter-clear').click();
-  await expect(page.locator('#filter-year')).toHaveValue('');
+  await expect(page.locator('input[data-year]:checked')).toHaveCount(0);
   await expect(rows(page)).toHaveCount(devices.length);
 });
 
@@ -54,7 +58,7 @@ test('details and comparison show the release year', async ({ page }) => {
 test('the release year filter stays hidden without data and ignores its URL value', async ({ page }) => {
   const devices = await (await page.request.get('/devices.json')).json();
   await page.route('**/device-specs.json', route => route.fulfill({ json: { [devices[0].id]: { ram_type: 'slot' } } }));
-  await page.goto('/?year_min=2025');
+  await page.goto('/?year=2025');
   await expect(rows(page)).toHaveCount(devices.length);
   await page.locator('#filter-toggle').click();
   await expect(page.locator('.filter-section[data-filter-group="ram"]')).toHaveCount(1);

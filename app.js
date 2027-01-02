@@ -40,7 +40,7 @@ let filterState = {
   lanSpeed: null,
   lanPorts: null,
   ram: null,
-  yearMin: null,
+  years: [],
   cpu: [],
   q: '',
   ranges: {},
@@ -187,7 +187,7 @@ function readFiltersFromUrl() {
     lanSpeed: HAS_LAN_DATA && LAN_SPEEDS.includes(Number(params.get('lan_min'))) ? Number(params.get('lan_min')) : null,
     lanPorts: HAS_LAN_DATA && params.get('lan_ports_min') === '2' ? 2 : null,
     ram: HAS_RAM_DATA && RAM_TYPES.some(([id]) => id === params.get('ram')) ? params.get('ram') : null,
-    yearMin: RELEASE_YEARS.includes(Number(params.get('year_min'))) ? Number(params.get('year_min')) : null,
+    years: RELEASE_YEARS.filter(year => (params.get('year') ?? '').split(',').includes(String(year))),
     ranges,
     includeUnknown: params.get(INCLUDE_UNKNOWN_PARAM) === '1'
   };
@@ -205,7 +205,7 @@ function writeFilterStateToUrl({ replace = true } = {}) {
   updates.lan_min = filterState.lanSpeed;
   updates.lan_ports_min = filterState.lanPorts;
   updates.ram = filterState.ram;
-  updates.year_min = filterState.yearMin;
+  updates.year = filterState.years.length ? filterState.years.join(',') : null;
   updates.cpu = filterState.cpu.length ? filterState.cpu.join(',') : null;
   writeUrlState(updates, { replace });
 }
@@ -223,7 +223,7 @@ function applyFiltersFromUrl() {
   filterState.lanSpeed = parsed.lanSpeed;
   filterState.lanPorts = parsed.lanPorts;
   filterState.ram = parsed.ram;
-  filterState.yearMin = parsed.yearMin;
+  filterState.years = parsed.years;
   filterState.cpu = parsed.cpu;
   filterState.ranges = parsed.ranges;
   filterState.includeUnknown = parsed.includeUnknown;
@@ -887,7 +887,7 @@ function getFiltered() {
 }
 
 function isAnyFilterActive() {
-  return filterState.q.trim().length > 0 || Object.keys(filterState.ranges).length > 0 || filterState.lanSpeed != null || filterState.lanPorts != null || filterState.ram != null || filterState.yearMin != null || filterState.cpu.length > 0;
+  return filterState.q.trim().length > 0 || Object.keys(filterState.ranges).length > 0 || filterState.lanSpeed != null || filterState.lanPorts != null || filterState.ram != null || filterState.years.length > 0 || filterState.cpu.length > 0;
 }
 
 function formatDeviceCountLabel(shownCount) {
@@ -988,11 +988,11 @@ function clearAllFilters() {
   filterState.lanSpeed = null;
   filterState.lanPorts = null;
   filterState.ram = null;
-  filterState.yearMin = null;
+  filterState.years = [];
   filterState.cpu = [];
   syncLanControls();
   syncRamControl();
-  syncYearControl();
+  syncYearControls();
   syncCpuControls();
   filterState.includeUnknown = false;
   FILTER_DEFS.forEach(def => syncFilterControlValue(def.id));
@@ -1010,7 +1010,7 @@ function updateFilterClearVisibility() {
 
 function renderFilterChips() {
   const active = FILTER_DEFS.filter(def => filterState.ranges[def.id] != null);
-  const lan = [['lanSpeed', filterState.lanSpeed == null ? null : `LAN: ≥ ${filterState.lanSpeed / 1000}G per port`], ['lanPorts', filterState.lanPorts == null ? null : 'LAN: 2+ ports'], ['ram', filterState.ram == null ? null : `RAM: ${RAM_TYPES.find(([id]) => id === filterState.ram)[1]}`], ['yearMin', filterState.yearMin == null ? null : `Released: ${filterState.yearMin} or newer`]].filter(([, label]) => label);
+  const lan = [['lanSpeed', filterState.lanSpeed == null ? null : `LAN: ≥ ${filterState.lanSpeed / 1000}G per port`], ['lanPorts', filterState.lanPorts == null ? null : 'LAN: 2+ ports'], ['ram', filterState.ram == null ? null : `RAM: ${RAM_TYPES.find(([id]) => id === filterState.ram)[1]}`]].filter(([, label]) => label);
   const cpuChoices = CPU_CHOICES;
   const cpu = filterState.cpu.map(id => {
     const brand = cpuChoices.find(choice => choice.id === id || choice.families.some(family => family.id === id));
@@ -1018,7 +1018,7 @@ function renderFilterChips() {
   });
   updateFilterClearVisibility();
 
-  if (!active.length && !lan.length && !cpu.length && !filterState.includeUnknown) {
+  if (!active.length && !lan.length && !cpu.length && !filterState.years.length && !filterState.includeUnknown) {
     filterChipsEl.innerHTML = '';
     filterChipsEl.hidden = true;
     return;
@@ -1032,7 +1032,7 @@ function renderFilterChips() {
       ${escapeHtml(def.label)}: ${symbol} ${fmt(value)}${def.unit}
       <button type="button" class="filter-chip-remove" data-filter="${def.id}" aria-label="Remove ${escapeHtml(def.label)} filter">&times;</button>
     </span>`;
-  }).join('') + lan.map(([field, label]) => `<span class="filter-chip" data-filter="${field}">${label}<button type="button" class="filter-chip-remove" data-filter="${field}" aria-label="Remove ${label} filter">&times;</button></span>`).join('') + cpu.map(({ id, label }) => `<span class="filter-chip">CPU: ${escapeHtml(label)}<button type="button" class="filter-chip-remove" data-cpu="${id}" aria-label="Remove ${escapeHtml(label)} filter">&times;</button></span>`).join('') + (filterState.includeUnknown ? `
+  }).join('') + lan.map(([field, label]) => `<span class="filter-chip" data-filter="${field}">${label}<button type="button" class="filter-chip-remove" data-filter="${field}" aria-label="Remove ${label} filter">&times;</button></span>`).join('') + cpu.map(({ id, label }) => `<span class="filter-chip">CPU: ${escapeHtml(label)}<button type="button" class="filter-chip-remove" data-cpu="${id}" aria-label="Remove ${escapeHtml(label)} filter">&times;</button></span>`).join('') + filterState.years.map(year => `<span class="filter-chip">Released: ${year}<button type="button" class="filter-chip-remove" data-year="${year}" aria-label="Remove released ${year} filter">&times;</button></span>`).join('') + (filterState.includeUnknown ? `
     <span class="filter-chip" data-filter="unknown">
       Including missing data
       <button type="button" class="filter-chip-remove" data-filter="unknown" aria-label="Exclude devices with missing data">&times;</button>
@@ -1058,9 +1058,9 @@ function renderFilterChips() {
         onFilterStateChanged();
         return;
       }
-      if (btn.dataset.filter === 'yearMin') {
-        filterState.yearMin = null;
-        syncYearControl();
+      if (btn.dataset.year) {
+        filterState.years = filterState.years.filter(year => year !== Number(btn.dataset.year));
+        syncYearControls();
         onFilterStateChanged();
         return;
       }
@@ -1150,15 +1150,12 @@ function renderFilterPanel() {
       </div>
     </details>` : ''}
     ${RELEASE_YEARS.length ? `
-    <details class="filter-section" data-filter-group="year" ${openGroups.has('year') || filterState.yearMin != null ? 'open' : ''}>
+    <details class="filter-section" data-filter-group="year" ${openGroups.has('year') || filterState.years.length ? 'open' : ''}>
       <summary>Release year</summary>
-      <div class="filter-section-body">
-        <div class="filter-row">
-          <label class="filter-label" for="filter-year">Released in</label>
-          <p class="filter-coverage">${filterCoverageText(DEVICES.filter(device => device.release_year != null).length)}</p>
-          <div class="lan-controls">
-            <select id="filter-year"><option value="">Any year</option>${RELEASE_YEARS.map(year => `<option value="${year}" ${filterState.yearMin === year ? 'selected' : ''}>${year} or newer</option>`).join('')}</select>
-          </div>
+      <div class="filter-section-body cpu-filter-body">
+        <p class="filter-coverage">${filterCoverageText(DEVICES.filter(device => device.release_year != null).length)}</p>
+        <div class="cpu-family-list">
+          ${RELEASE_YEARS.map(year => `<label class="filter-checkbox-label"><input type="checkbox" data-year="${year}" ${filterState.years.includes(year) ? 'checked' : ''}><span>${year} (${DEVICES.filter(device => device.release_year === year).length})</span></label>`).join('')}
         </div>
       </div>
     </details>` : ''}
@@ -1239,10 +1236,11 @@ function renderFilterPanel() {
     onFilterStateChanged();
   });
 
-  document.getElementById('filter-year')?.addEventListener('change', event => {
-    filterState.yearMin = event.target.value ? Number(event.target.value) : null;
+  filterPanelEl.querySelectorAll('input[data-year]').forEach(input => input.addEventListener('change', event => {
+    const year = Number(event.target.dataset.year);
+    filterState.years = RELEASE_YEARS.filter(choice => (choice === year ? event.target.checked : filterState.years.includes(choice)));
     onFilterStateChanged();
-  });
+  }));
 
   filterPanelEl.querySelectorAll('input[data-cpu]').forEach(input => input.addEventListener('change', event => {
     const { cpu: id, brand } = event.target.dataset;
@@ -1275,9 +1273,10 @@ function syncRamControl() {
   if (ram) ram.value = filterState.ram ?? '';
 }
 
-function syncYearControl() {
-  const year = document.getElementById('filter-year');
-  if (year) year.value = filterState.yearMin ?? '';
+function syncYearControls() {
+  filterPanelEl.querySelectorAll('input[data-year]').forEach(input => {
+    input.checked = filterState.years.includes(Number(input.dataset.year));
+  });
 }
 
 function syncCpuControls() {
